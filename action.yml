@@ -1,0 +1,35 @@
+name: 'AI PR Reviewer'
+description: 'AI-powered code review using Claude'
+author: 'connyay'
+
+branding:
+  icon: 'eye'
+  color: 'purple'
+
+inputs:
+  anthropic_api_key:
+    description: 'Anthropic API key for Claude'
+    required: true
+  github_token:
+    description: 'GitHub token for posting comments'
+    required: true
+  model:
+    description: 'Claude model to use'
+    required: false
+    default: 'claude-sonnet-4-20250514'
+  max_files:
+    description: 'Maximum number of files to include in context'
+    required: false
+    default: '20'
+  max_file_size:
+    description: 'Maximum file size in bytes to include'
+    required: false
+    default: '100000'
+  include_diagram:
+    description: 'Include sequence diagram in review'
+    required: false
+    default: 'true'
+
+runs:
+  using: 'node20'
+  main: 'action/index.js'
